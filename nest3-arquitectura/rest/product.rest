@@ -8,8 +8,10 @@ POST http://127.0.0.1:3000/producto
 Content-Type: application/json
 
 {
-"nombre":"Teclado",
-"precio":250
+"nombre":"Parlantes",
+"precio":270,
+"cantidad":33,
+"imagen":"Foto.jpg"
 }
 
 ### Eliminar un producto
