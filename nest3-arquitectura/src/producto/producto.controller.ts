@@ -1,16 +1,26 @@
 import { Body,Controller, Get,Param,Post,Put,Delete } from '@nestjs/common';
 import { ProductoService } from './producto.service';
+import { ApiOperation, ApiResponse,ApiTags}  from '@nestjs/swagger';
+
+@ApiTags('CRUD API Productos')
 @Controller('producto')
 export class ProductoController {
+
+
 constructor(private productoService:ProductoService){}
- @Get()
+@ApiOperation({summary:'Obtener Listar productos'})
+@ApiResponse({status:201,description:'retorna Lista de productos'})
+@Get()
+
  funListar(){
- return ["Teclado", "Monitor"]
+    let productos = this.productoService.findAll();
+ return productos;
  }
 
  @Post()
- async funGuardar(@Body()prod){
- return await this.productoService.create(prod);
+ funGuardar(@Body()prod){
+  let respuesta = this.productoService.create(prod);
+  return respuesta;
  }
 @Get(':id')
  funMostrar (@Param("id") id) {
